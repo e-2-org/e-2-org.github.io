@@ -56,3 +56,34 @@ Open points:
 - The launch links on the commission pages still point at the current subdomains (c-ship.e-2.org/projects/…, minus20.e-2.org, wordperhect.e-2.org, contact.e-2.org). Change them to e-2.org/<repo>/ as each artwork gets its repository.
 - `commissions/perhect-launch-360-strip.html` (the panorama as a flat strip) isn't linked from anywhere: keep it, link to it, or delete it.
 - GitHub Pages' default theme adds an unused `assets/css/style.css` to the build.
+
+# 15 December 2026: choosing clips with Emma Kay, and the 4K videos
+
+Emma Kay asked for clips of The Story of Art and The Future from Memory to be shown on the e-2 site. Both pieces were already on media.bjorsq.net as section videos (`soa/`: an introduction and 71 sections; `ffm/`: five segments, each in 16:9 and 4:3), so nothing needed rendering.
+
+## The clips page
+
+`docs/pages/emma-kay-clips.html` (at `/projects/emma-kay-clips.html`) is a page for Emma to choose which parts of each piece to show. It isn't linked from the site, and it's `noindex` (a new `noindex` option in `_layouts/default.html`). It uses the notes layout, with the grey narrowed to a quarter (`css/partials/clips.css`).
+
+- **Data:** `_data/storyofart.yml` (taken from the section list on the storyofart repository's page) and `_data/futurefrommemory.yml`: each section's file name, number, title, start in the whole piece and length.
+- **Choosing** (`js/clips.js`): each piece has a player above a grid of its sections. Emma can add any number of sections, each with optional start and end points set from the player ("Start here", "End here"). "Play the clip" plays just that part and stops at its end. The Future from Memory can be switched between 16:9 and 4:3.
+- **Sending:** the choices are kept in the page's address, one parameter per clip: `soa=12-egyptian-art_20_25` is section 12 from 20 to 25 seconds into the section, `soa=03-the-stone-age` the whole section, `ffm-shape=4x3` the shape. The end of the page shows the link with a "Copy the link" button, for Emma to send to Pete. The first version allowed one section per piece and offered the choice as text to copy or email; Pete asked for several sections and the link instead.
+- **Checks:** Chrome at 1280 and 390 wide, and Playwright (driving the installed Chrome) for adding, trimming, removing, playing the clip (it stopped at 25.03s for an end of 25s) and reopening from the copied link. A bug where the page failed to read choices from its address was found and fixed this way. Not tried in Safari or Firefox.
+
+## The 4K videos on the "how it was made" pages
+
+The two technical pages described the HD renders made for the web. Their video facts and text now describe the 4K UHD versions for gallery projection, with the DCI 4K cinema versions, measured from the files in `/mnt/data/archive/4k/`:
+
+| | The Story of Art | The Future from Memory |
+|---|---|---|
+| Picture | 3840×2160, 30 fps | 3840×2160, 25 fps |
+| Frames | 1,026,433 | 64,753 |
+| Size | 7.9 GB, 1.9 Mbit/s | 2.7 GB, 8.3 Mbit/s |
+| Rendered | 3–4 November 2026, 21h 33m | 3 November 2026, at 4.8× |
+
+Each list ends with a line saying the video on the site is the HD version for the web. The UHD files were shared with Emma through OneDrive; they aren't on media.bjorsq.net, so the pages don't link to them.
+
+## Status
+
+- Both changes were merged into `main` (from `emma-kay-clips` and `uhd-notes`, since deleted) and are live.
+- Waiting for Emma's link. When it comes, the clips go on the two project pages: either played from the existing section files between her start and end points, or cut as short files of their own.

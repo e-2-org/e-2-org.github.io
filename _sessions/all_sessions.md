@@ -163,6 +163,7 @@ The same principles were applied throughout:
 - **Why it stopped:** it was SVG and SMIL animation for Adobe's SVG Viewer, which modern browsers can't run.
 - **The browser version:** a new player reads the Tate version's own files and runs the whole piece. It draws every letter from the original embedded font, so the text grows smoothly.
 - **Video:** the piece was rendered frame by frame to HD video, and in November 2026 to UHD and DCI 4K. There are also 72 section videos.
+- **Clips (December 2026):** Emma asked for clips of both pieces on the e-2 site. An unlisted page on the e-2 site, [projects/emma-kay-clips.html](https://e-2-org.github.io/projects/emma-kay-clips.html), lets her choose sections of each piece, with start and end points, and send the link back.
 
 ### eyes-down, Anna Best (1998–2000)
 
@@ -223,7 +224,7 @@ The same principles were applied throughout:
 - **Not linked yet:** Location of I is published, but the e-2 site doesn't link to it yet.
 - **Not tested:** across the work, the ports were tested in Chrome; real phones, Safari and Firefox were mostly not.
 - **Per-piece gaps:** each repository's summary lists its known gaps and decisions still to make.
-- **Local only:** the 4K videos are on Pete's machine and not yet uploaded anywhere.
+- **4K videos:** shared with Emma through OneDrive, and kept on Pete's machine (gitignored in the repositories). The "how it was made" pages on the e-2 site describe the 4K UHD versions; the site itself plays the HD ones.
 
 ## What the artists said
 

@@ -425,3 +425,87 @@ Can you update the e-2 _sessions files please?
 > *Bash: Add the panorama page changes to the summary and transcript*
 
 I've added the panorama page changes to the summary and this transcript.
+
+# 15 December 2026: clips for Emma Kay, and the 4K videos
+
+## User - 2026-12-15
+
+Emma Kay has just got in touch about her two pieces (storyofart and futurefrommemory) and she would like clips of the pieces to be presented on the e-2 site. The videos are all hosted on media.bjorsq.net at the moment in ffm and soa subdirectories. I know they were made in segments - is it possible to create a page for the e-2 site which I can share with Emma where she can choose which segment to show?
+
+## Claude
+
+> *Bash: look at the storyofart, futurefrommemory and e-2 repositories, their session notes and the section videos on media.bjorsq.net*
+
+> *Bash: create the `emma-kay-clips` branch and extract The Story of Art's 72 sections into `_data/storyofart.yml`*
+
+> *Write: `pages/emma-kay-clips.html`, `js/clips.js`, `css/partials/clips.css`*
+
+> *Bash: build, serve and test in headless Chrome at 1280 and 390 wide, then commit*
+
+Both pieces were already split on media.bjorsq.net: The Story of Art into an introduction and 71 sections, The Future from Memory into 5 segments in two shapes. The new page shows each piece's sections under a player. Emma can choose one of each, set start and end points, and copy or email the choice. It isn't linked from the site and asks search engines not to index it. To share it, it has to go on `main`.
+
+## User - 2026-12-15
+
+yes, push it and merge into main
+
+## Claude
+
+> *Bash: push the branch, merge into `main`, push, and check the live page after the Pages build*
+
+Live at https://e-2-org.github.io/projects/emma-kay-clips.html.
+
+## User - 2026-12-15
+
+Can she choose multiple sections for each piece? then send me the url (instead of the email thing)
+
+## Claude
+
+> *Bash, Write: change the page and rewrite `js/clips.js` for a list of clips per piece, kept in the address; replace the copy and email with the link and a copy button*
+
+> *Bash: test with Playwright: add, trim, remove, play the clip, reopen from the link*
+
+Emma can now add any number of sections to each piece, each with its own start and end, listed under the player. The end of the page shows the link with her choices, to copy and send. Testing found that opening the page from a link with choices failed (a function was used before it was defined); fixed. The player is no longer pinned while scrolling, and the sections fit two to a row on a phone.
+
+## User - 2026-12-15
+
+Can the pages for how it was made and remade for each piece be changed so they refer to the UHD versions of the videos (suitable for gallery projection) rather than the versions which were rendered for web playback?
+
+## User - 2026-12-15
+
+The UHD files were shared on OneDrive - they are available locally but gitignored
+
+## Claude
+
+> *Bash: read the 4K notes in the storyofart and futurefrommemory repositories and measure the files in `/mnt/data/archive/4k/` with ffprobe*
+
+> *Bash: rewrite the video facts and text on both technical pages, on a new `uhd-notes` branch; build, check and push*
+
+Both pages now describe the 4K UHD versions (with the DCI 4K cinema versions), without linking to them, and say the video on the site is the HD version for the web.
+
+## User - 2026-12-15
+
+yes please *(merge both branches into main)*
+
+## Claude
+
+> *Bash: merge both branches into `main`, push, and check the live pages after the Pages build*
+
+Both are live.
+
+## User - 2026-12-15
+
+delete the merged branches
+
+## Claude
+
+> *Bash: check each is merged, then delete `emma-kay-clips` and `uhd-notes` locally and on GitHub*
+
+Deleted. `eyesdown-link` and `piece-links` are still on GitHub.
+
+## User - 2026-12-15
+
+log the session
+
+## Claude
+
+Added this session to `summary.md`, `transcript.md` and `all_sessions.md` on a `session-notes` branch.
