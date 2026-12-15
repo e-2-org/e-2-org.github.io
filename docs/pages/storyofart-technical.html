@@ -7,7 +7,7 @@ title: "The Story of Art: how it was made"
 heading: "The Story of Art"
 heading_url: /projects/storyofart.html
 subheading: "How it was made, and re-made"
-description: "How e-2 made Emma Kay's The Story of Art in SVG, and how it was redeveloped in 2026 to run in a modern browser and rendered to video."
+description: "How e-2 made Emma Kay's The Story of Art in SVG, and how it was redeveloped in 2026 to run in a modern browser and rendered to 4K video for gallery projection."
 facts:
   - heading: The piece
     items:
@@ -31,11 +31,12 @@ facts:
       - [Controls, "pause, skip, fullscreen, and a button that saves a screenshot at twice the composition&rsquo;s size"]
   - heading: The video
     items:
-      - [Picture, "1920 &times; 1080 (HD 16:9), 30 frames a second"]
+      - [Picture, "3840 &times; 2160 (4K UHD, 16:9), 30 frames a second, for gallery projection"]
       - [Frames, "1,026,433"]
-      - [Video, "H.264 (x264, CRF 18), 3.89 GB"]
-      - [Sections, "also rendered as 72 separate videos, one for each section"]
-      - [Rendered, "3 October 2026, in 3 hours 58 minutes, five sections at a time, on an AMD Ryzen 5 5500"]
+      - [Video, "H.264 (x264, CRF 18), 7.9 GB, 1.9 Mbit/s on average"]
+      - [Cinema version, "4096 &times; 2160 (DCI 4K), from the same frames"]
+      - [Rendered, "3 and 4 November 2026, in 21 hours 33 minutes, three sections at a time, on an AMD Ryzen 5 5500"]
+      - [On this site, "a 1920 &times; 1080 (HD) version, made for playing on the web"]
 ---
 <p>The Story of Art is Emma Kay&rsquo;s history of art, from the first marks made by humans to the end of the twentieth century, written from memory. e-2 made it with her as an animated wall projection: sentences, wrapped into short justified paragraphs, travel towards the viewer from a point just above the centre of the screen, rest there briefly, then accelerate past and off the bottom of the screen. Each section heading leaves by the top. Over nine and a half hours the piece speeds up, imperceptibly, until only the occasional word can be read.</p>
 
@@ -72,10 +73,11 @@ facts:
 <p>The original script placed the last line of each paragraph too far to the left, by double the amount it should have; Adobe&rsquo;s viewer must have compensated for this, and modern browsers don&rsquo;t. The player puts the last line where it was intended, in line with the rest of the paragraph. As in the original, the text is black on white, and the layout is measured on a 12-pixel letter size, the viewer&rsquo;s default.</p>
 
 <h3>The video</h3>
-<p>The video is made from the browser version. A program opens the player in a browser without a window (headless Chrome), draws each frame at its exact moment in the piece and passes it to the video encoder, so the rendering doesn&rsquo;t have to keep up with real time and no frame is dropped.</p>
+<p>The video is made from the browser version, in 4K for gallery projection. A program opens the player in a browser without a window (headless Chrome), draws each frame at its exact moment in the piece and passes it to the video encoder, so the rendering doesn&rsquo;t have to keep up with real time and no frame is dropped.</p>
 <ul>
   <li><strong>Shape.</strong> The composition is 4:3, but the projection was masked at the Tate, to a 25 &times; 15 foot screen. The video is 16:9, which crops the top and bottom of the composition; even the tallest paragraph fits inside it.</li>
+  <li><strong>Resolution.</strong> Each frame is drawn at 4096 &times; 2304 and scaled down to 3840 &times; 2160, the 4K UHD standard of projectors and screens. A version for cinema projectors, 4096 &times; 2160 (DCI 4K), is cut from the same frames by removing a thin band from the top and bottom; every paragraph was measured first, to check that none reaches into it.</li>
   <li><strong>Sections.</strong> The piece is rendered as 72 videos, split at each section heading, several at a time. They share one frame timing, so they join exactly into the full piece without re-encoding. Each section also has a still, taken as its heading grows on its way out.</li>
-  <li><strong>Time.</strong> The whole piece, a little over a million frames, took just under four hours to render, rendering five sections at a time.</li>
+  <li><strong>Time.</strong> The whole piece, a little over a million frames, took 21&frac12; hours to render at 4K, three sections at a time.</li>
 </ul>
 <p>The code is in the <a href="https://github.com/e-2-org/storyofart" target="_blank">storyofart repository</a> on GitHub.</p>
