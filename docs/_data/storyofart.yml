@@ -1,0 +1,75 @@
+# The Story of Art's sections, from the storyofart repository's docs/index.html.
+# file: media.bjorsq.net/soa/<file>.mp4 and .png
+sections:
+  - { file: 00-introduction, n: "", title: "Introduction", from: "0:00:00", length: "1m 30s" }
+  - { file: 01-the-story-of-art, n: "1", title: "The Story of Art", from: "0:01:30", length: "6m 57s" }
+  - { file: 02-prehistoric-art, n: "2", title: "Prehistoric Art", from: "0:08:27", length: "12m 32s" }
+  - { file: 03-the-stone-age, n: "3", title: "The Stone Age", from: "0:20:59", length: "9m 19s" }
+  - { file: 04-the-iron-age, n: "4", title: "The Iron Age", from: "0:30:18", length: "6m 22s" }
+  - { file: 05-aboriginal-art, n: "5", title: "Aboriginal Art", from: "0:36:40", length: "7m 06s" }
+  - { file: 06-the-bronze-age, n: "6", title: "The Bronze Age", from: "0:43:46", length: "2m 37s" }
+  - { file: 07-early-civilisations, n: "7", title: "Early Civilisations", from: "0:46:23", length: "13m 33s" }
+  - { file: 08-tribal-art, n: "8", title: "Tribal Art", from: "0:59:56", length: "6m 31s" }
+  - { file: 09-empires, n: "9", title: "Empires", from: "1:06:26", length: "3m 59s" }
+  - { file: 10-art-and-religion, n: "10", title: "Art and Religion", from: "1:10:25", length: "9m 16s" }
+  - { file: 11-early-written-text, n: "11", title: "Early Written Text", from: "1:19:41", length: "4m 29s" }
+  - { file: 12-egyptian-art, n: "12", title: "Egyptian Art", from: "1:24:10", length: "8m 40s" }
+  - { file: 13-etruscan-art, n: "13", title: "Etruscan Art", from: "1:32:50", length: "1m 24s" }
+  - { file: 14-byzantine-art, n: "14", title: "Byzantine Art", from: "1:34:14", length: "2m 05s" }
+  - { file: 15-greco-roman-art, n: "15", title: "Greco Roman Art", from: "1:36:20", length: "13m 17s" }
+  - { file: 16-islamic-art, n: "16", title: "Islamic Art", from: "1:49:37", length: "4m 23s" }
+  - { file: 17-chinese-art, n: "17", title: "Chinese Art", from: "1:54:00", length: "6m 37s" }
+  - { file: 18-japanese-art, n: "18", title: "Japanese Art", from: "2:00:38", length: "6m 51s" }
+  - { file: 19-christian-art, n: "19", title: "Christian Art", from: "2:07:29", length: "9m 31s" }
+  - { file: 20-medieval-art, n: "20", title: "Medieval Art", from: "2:17:00", length: "19m 02s" }
+  - { file: 21-the-renaissance, n: "21", title: "The Renaissance", from: "2:36:02", length: "6m 38s" }
+  - { file: 22-the-age-of-patronage, n: "22", title: "The Age of Patronage", from: "2:42:40", length: "3m 51s" }
+  - { file: 23-perspective, n: "23", title: "Perspective", from: "2:46:30", length: "41m 23s" }
+  - { file: 24-classical-realism, n: "24", title: "Classical Realism", from: "3:27:53", length: "4m 44s" }
+  - { file: 25-realism, n: "25", title: "Realism", from: "3:32:37", length: "5m 10s" }
+  - { file: 26-the-still-life, n: "26", title: "The Still Life", from: "3:37:47", length: "12m 51s" }
+  - { file: 27-dutch-painting, n: "27", title: "Dutch Painting", from: "3:50:38", length: "8m 22s" }
+  - { file: 28-history-painting, n: "28", title: "History Painting", from: "3:59:00", length: "15m 13s" }
+  - { file: 29-the-sublime, n: "29", title: "The Sublime", from: "4:14:13", length: "8m 40s" }
+  - { file: 30-the-pre-raphaelites, n: "30", title: "The Pre Raphaelites", from: "4:22:53", length: "6m 43s" }
+  - { file: 31-orientalism, n: "31", title: "Orientalism", from: "4:29:36", length: "4m 00s" }
+  - { file: 32-realism, n: "32", title: "Realism", from: "4:33:36", length: "4m 50s" }
+  - { file: 33-the-invention-of-photography, n: "33", title: "The Invention of Photography", from: "4:38:26", length: "10m 11s" }
+  - { file: 34-impressionism, n: "34", title: "Impressionism", from: "4:48:37", length: "5m 57s" }
+  - { file: 35-symbolism, n: "35", title: "Symbolism", from: "4:54:35", length: "8m 11s" }
+  - { file: 36-fauvism, n: "36", title: "Fauvism", from: "5:02:45", length: "30s" }
+  - { file: 37-cubism, n: "37", title: "Cubism", from: "5:03:16", length: "10m 54s" }
+  - { file: 38-early-twentieth-century-sculpture, n: "38", title: "Early Twentieth Century Sculpture", from: "5:14:10", length: "5m 49s" }
+  - { file: 39-surrealism, n: "39", title: "Surrealism", from: "5:19:59", length: "4m 53s" }
+  - { file: 40-dada, n: "40", title: "Dada", from: "5:24:51", length: "7m 01s" }
+  - { file: 41-futurism, n: "41", title: "Futurism", from: "5:31:52", length: "4m 18s" }
+  - { file: 42-early-photography, n: "42", title: "Early Photography", from: "5:36:10", length: "1m 57s" }
+  - { file: 43-the-moving-image, n: "43", title: "The Moving Image", from: "5:38:08", length: "1m 37s" }
+  - { file: 44-the-bauhaus, n: "44", title: "The Bauhaus", from: "5:39:45", length: "1m 43s" }
+  - { file: 45-constructivism, n: "45", title: "Constructivism", from: "5:41:28", length: "57s" }
+  - { file: 46-suprematism, n: "46", title: "Suprematism", from: "5:42:25", length: "1m 54s" }
+  - { file: 47-german-expressionism, n: "47", title: "German Expressionism", from: "5:44:19", length: "8m 55s" }
+  - { file: 48-the-st-ives-group, n: "48", title: "The St Ives Group", from: "5:53:14", length: "3m 35s" }
+  - { file: 49-the-cobra-group, n: "49", title: "The Cobra Group", from: "5:56:49", length: "30s" }
+  - { file: 50-abstraction, n: "50", title: "Abstraction", from: "5:57:18", length: "8m 10s" }
+  - { file: 51-abstract-expressionism, n: "51", title: "Abstract Expressionism", from: "6:05:29", length: "4m 23s" }
+  - { file: 52-minimalism, n: "52", title: "Minimalism", from: "6:09:51", length: "4m 35s" }
+  - { file: 53-towards-pop-art, n: "53", title: "Towards Pop Art", from: "6:14:27", length: "3m 58s" }
+  - { file: 54-pop-art, n: "54", title: "Pop Art", from: "6:18:24", length: "13m 15s" }
+  - { file: 55-conceptual-art, n: "55", title: "Conceptual Art", from: "6:31:40", length: "6m 39s" }
+  - { file: 56-art-and-politics, n: "56", title: "Art and Politics", from: "6:38:18", length: "1m 25s" }
+  - { file: 57-the-situationist-international, n: "57", title: "The Situationist International", from: "6:39:44", length: "50s" }
+  - { file: 58-performance-art, n: "58", title: "Performance Art", from: "6:40:34", length: "12m 06s" }
+  - { file: 59-experimental-film, n: "59", title: "Experimental Film", from: "6:52:39", length: "23s" }
+  - { file: 60-land-art, n: "60", title: "Land Art", from: "6:53:03", length: "2m 01s" }
+  - { file: 61-site-specific-art, n: "61", title: "Site Specific Art", from: "6:55:04", length: "1m 41s" }
+  - { file: 62-figurative-painting, n: "62", title: "Figurative Painting", from: "6:56:45", length: "9m 22s" }
+  - { file: 63-early-twentieth-century-sculpture, n: "63", title: "Early Twentieth Century Sculpture", from: "7:06:07", length: "11m 49s" }
+  - { file: 64-postmodernism, n: "64", title: "Postmodernism", from: "7:17:56", length: "52s" }
+  - { file: 65-activist-art, n: "65", title: "Activist Art", from: "7:18:48", length: "52s" }
+  - { file: 66-photography, n: "66", title: "Photography", from: "7:19:40", length: "5m 54s" }
+  - { file: 67-performance, n: "67", title: "Performance", from: "7:25:34", length: "6m 31s" }
+  - { file: 68-installation-art, n: "68", title: "Installation Art", from: "7:32:05", length: "9m 35s" }
+  - { file: 69-film-and-video, n: "69", title: "Film and Video", from: "7:41:40", length: "2m 14s" }
+  - { file: 70-sculpture, n: "70", title: "Sculpture", from: "7:43:53", length: "11m 16s" }
+  - { file: 71-painting, n: "71", title: "Painting", from: "7:55:09", length: "1h 35m" }

@@ -1,0 +1,163 @@
+/* choosing clips (pages/emma-kay-clips.html, js/clips.js): a notes page with the grey narrowed to a quarter, to give the videos room */
+
+body.clips {
+    background: linear-gradient(to right, var(--grey), var(--grey) 25%, var(--white) 25%, var(--white));
+    #footer {
+        background: linear-gradient(to right, var(--grey), var(--grey) 25%, var(--white) 25%, var(--white));
+    }
+    #c li a {
+        color: var(--darkgrey);
+    }
+    div.leftcol {
+        width: 25%;
+    }
+    div.rightcol {
+        width: 75%;
+        margin-left: 25%;
+    }
+    .right-column-content {
+        padding-right: 5%;
+    }
+}
+
+.clips {
+    button,
+    a.clips-email {
+        font: inherit;
+        font-size: .9em;
+        padding: .3em .8em;
+        border: 1px solid var(--purple);
+        border-radius: 1em;
+        background: var(--white);
+        color: var(--purple);
+        cursor: pointer;
+        text-decoration: none;
+        &:hover:not(:disabled),
+        &:focus-visible {
+            background: var(--purple);
+            color: var(--white);
+        }
+        &:disabled {
+            border-color: var(--lightgrey);
+            color: var(--grey);
+            cursor: default;
+        }
+    }
+    .clips-piece {
+        margin-bottom: 3em;
+    }
+    .clips-shape label {
+        margin-left: .75em;
+    }
+    /* the player stays in view while scrolling through its piece's sections */
+    .clips-player {
+        margin: 0 0 1em;
+        padding-bottom: .5em;
+        background: var(--white);
+        video {
+            display: block;
+            /* as wide as the column, but no taller than half the window */
+            width: min(100%, 50vh * 16 / 9);
+            height: auto;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+        figcaption p {
+            margin: .5em 0;
+        }
+    }
+    @media (min-width: 800px) and (min-height: 700px) {
+        .clips-player {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            border-bottom: 1px solid var(--lightgrey);
+        }
+    }
+    .clips-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4em;
+        align-items: center;
+    }
+    .clips-now {
+        color: var(--darkgrey);
+    }
+    .clips-chosen {
+        font-weight: bold;
+        color: var(--purple);
+    }
+    .clips-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: .75em;
+        li {
+            margin: 0;
+        }
+        button {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            padding: 0 0 .4em;
+            border: 2px solid transparent;
+            border-radius: 0;
+            background: none;
+            color: var(--darkergrey);
+            text-align: left;
+            font-size: .85em;
+            line-height: 1.3;
+            &:hover:not(:disabled),
+            &:focus-visible {
+                background: none;
+                color: var(--darkgrey);
+                border-color: var(--lightgrey);
+            }
+            &[aria-current] {
+                border-color: var(--grey);
+            }
+            &.chosen {
+                border-color: var(--purple);
+                .clips-title::after {
+                    content: " \2713 chosen";
+                    color: var(--purple);
+                    font-weight: bold;
+                }
+            }
+        }
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background: var(--white);
+            border-bottom: 1px solid var(--lightgrey);
+            margin-bottom: .3em;
+        }
+        .clips-title,
+        .clips-length {
+            padding: 0 .4em;
+        }
+        .n {
+            color: var(--grey);
+        }
+        .clips-length {
+            color: var(--grey);
+        }
+    }
+    #clips-choice textarea {
+        box-sizing: border-box;
+        width: 100%;
+        font: inherit;
+        font-size: .85em;
+        padding: .5em;
+        border: 1px solid var(--grey);
+    }
+    .clips-copied {
+        color: var(--darkergrey);
+    }
+}

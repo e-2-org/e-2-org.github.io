@@ -1,0 +1,89 @@
+---
+layout: notes
+section: projects
+body_class: "commission notes clips"
+permalink: /projects/emma-kay-clips.html
+title: "Emma Kay: choosing clips"
+heading: "Emma Kay"
+heading_url: /projects/storyofart.html
+subheading: "Choosing clips for the e-2 site"
+description: "Choose which part of The Story of Art and The Future from Memory to show on the e-2 site."
+noindex: true
+---
+{%- comment -%}
+  Not linked from the site: a page for Emma Kay to choose which section of
+  each of her two pieces is shown on its project page, and optionally where in
+  that section the clip starts and ends. js/clips.js does the choosing and
+  writes the choice out as text to copy or email. The sections are in
+  _data/storyofart.yml and _data/futurefrommemory.yml; the videos are on
+  media.bjorsq.net.
+{%- endcomment -%}
+{%- assign pieces = "storyofart,futurefrommemory" | split: "," -%}
+<p>Both pieces were rendered to video in sections. Choose one section of each piece to show as a clip on its page on the e-2 site.</p>
+<ol>
+  <li>Click a section below the player to watch it.</li>
+  <li>Press <strong>Choose this section</strong>.</li>
+  <li>To show only part of it, play or drag to the point you want and press <strong>Start here</strong>, then do the same for <strong>End here</strong>. <strong>Play the clip</strong> plays just that part.</li>
+  <li>When you have chosen for both pieces, copy or email your choice from <a href="#clips-choice">the end of the page</a>.</li>
+</ol>
+<p>Your choice is kept in this page&rsquo;s address, so you can bookmark it and come back to it.</p>
+
+{%- for key in pieces %}
+{%- if key == "storyofart" %}
+{%- assign piece = site.data.storyofart %}
+{%- assign name = "The Story of Art" %}
+{%- assign dir = "soa" %}
+{%- assign noun = "section" %}
+{%- else %}
+{%- assign piece = site.data.futurefrommemory %}
+{%- assign name = "The Future from Memory" %}
+{%- assign dir = "ffm" %}
+{%- assign noun = "segment" %}
+{%- endif %}
+<section class="clips-piece" id="{{ key }}" data-piece="{{ key }}" data-name="{{ name }}" data-noun="{{ noun }}"
+  data-base="https://media.bjorsq.net/{{ dir }}/"{% if key == "futurefrommemory" %} data-shapes="16x9,4x3"{% endif %}>
+  <h3>{{ name }}</h3>
+  {%- if key == "storyofart" %}
+  <p>An introduction and 71 sections, split at the piece&rsquo;s headings. They get shorter and faster as the piece goes on, apart from the last, Painting, which is 1h 35m.</p>
+  {%- else %}
+  <p>The five segments of the CD version, as they played. The piece was made at 4:3 for projection; the e-2 site shows it at 16:9, which loses only blank space at the top.</p>
+  <p class="clips-shape">Shape: <label><input type="radio" name="ffm-shape" value="16x9" checked> 16:9</label>
+    <label><input type="radio" name="ffm-shape" value="4x3"> 4:3</label></p>
+  {%- endif %}
+  <figure class="clips-player">
+    <video controls playsinline preload="none"></video>
+    <figcaption>
+      <p class="clips-now"></p>
+      <p class="clips-buttons">
+        <button type="button" data-action="choose">Choose this {{ noun }}</button>
+        <button type="button" data-action="start">Start here</button>
+        <button type="button" data-action="end">End here</button>
+        <button type="button" data-action="play">Play the clip</button>
+        <button type="button" data-action="clear">Clear the choice</button>
+      </p>
+      <p class="clips-chosen" aria-live="polite"></p>
+    </figcaption>
+  </figure>
+  <ol class="clips-list">
+    {%- for s in piece.sections %}
+    <li><button type="button" data-file="{{ s.file }}" data-n="{{ s.n }}" data-title="{{ s.title | escape }}" data-from="{{ s.from }}" data-length="{{ s.length }}">
+      <img src="https://media.bjorsq.net/{{ dir }}/{{ s.file }}{% if key == "futurefrommemory" %}-16x9{% endif %}.png" alt="" loading="lazy" width="192" height="108">
+      <span class="clips-title">{% if s.n != "" and key == "storyofart" %}<span class="n">{{ s.n }}</span> {% endif %}{{ s.title }}</span>
+      <span class="clips-length">{{ s.length }}</span>
+    </button></li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
+
+<section id="clips-choice">
+  <h3>Your choice</h3>
+  <textarea readonly rows="8" aria-label="Your choice, as text"></textarea>
+  <p class="clips-buttons">
+    <button type="button" data-action="copy">Copy</button>
+    <a class="clips-email" href="mailto:">Email it</a>
+    <span class="clips-copied" aria-live="polite"></span>
+  </p>
+</section>
+
+<script src="{{ '/js/clips.js' | relative_url }}" defer></script>

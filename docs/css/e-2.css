@@ -5,7 +5,8 @@
  *  - modules: colours (as custom properties) and normalize
  *  - partials: layout, type, the project and commission lists, the split
  *    screen colours for each section, the footer, the panorama of the
- *    Word Perhect installation, the video overlay, and the notes pages
+ *    Word Perhect installation, the video overlay, the notes pages, and the
+ *    page for choosing clips
  */
 @import url("modules/variables.css");
 @import url("modules/normalize.css");
@@ -15,3 +16,4 @@
 @import url("partials/footer.css");
 @import url("partials/panorama.css");
 @import url("partials/overlay.css");
+@import url("partials/clips.css");

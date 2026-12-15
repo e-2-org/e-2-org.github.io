@@ -1,0 +1,8 @@
+# The Future from Memory's five segments, from the futurefrommemory repository's session notes.
+# file: media.bjorsq.net/ffm/<file>-16x9.mp4 (1440x810) and <file>-4x3.mp4 (1440x1080), with .png posters
+sections:
+  - { file: segment-1, n: "1", title: "Segment 1", from: "0:00:00", length: "9m 12s" }
+  - { file: segment-2, n: "2", title: "Segment 2", from: "0:09:12", length: "7m 25s" }
+  - { file: segment-3, n: "3", title: "Segment 3", from: "0:16:36", length: "7m 56s" }
+  - { file: segment-4, n: "4", title: "Segment 4", from: "0:24:32", length: "8m 56s" }
+  - { file: segment-5, n: "5", title: "Segment 5", from: "0:33:28", length: "9m 42s" }
