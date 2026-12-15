@@ -21,8 +21,7 @@ body.clips {
 }
 
 .clips {
-    button,
-    a.clips-email {
+    button {
         font: inherit;
         font-size: .9em;
         padding: .3em .8em;
@@ -49,7 +48,6 @@ body.clips {
     .clips-shape label {
         margin-left: .75em;
     }
-    /* the player stays in view while scrolling through its piece's sections */
     .clips-player {
         margin: 0 0 1em;
         padding-bottom: .5em;
@@ -66,14 +64,6 @@ body.clips {
             margin: .5em 0;
         }
     }
-    @media (min-width: 800px) and (min-height: 700px) {
-        .clips-player {
-            position: sticky;
-            top: 0;
-            z-index: 1;
-            border-bottom: 1px solid var(--lightgrey);
-        }
-    }
     .clips-buttons {
         display: flex;
         flex-wrap: wrap;
@@ -83,16 +73,44 @@ body.clips {
     .clips-now {
         color: var(--darkgrey);
     }
-    .clips-chosen {
-        font-weight: bold;
+    .clips-message {
         color: var(--purple);
+        &:empty {
+            display: none;
+        }
+    }
+    h4 {
+        margin: 1em 0 .25em;
+        color: var(--darkgrey);
+    }
+    /* the chosen sections, under the player */
+    .clips-chosen {
+        margin: 0;
+        padding-left: 1.5em;
+        li {
+            margin: .2em 0;
+            color: var(--purple);
+        }
+        li.loaded span {
+            font-weight: bold;
+        }
+        .clips-none {
+            list-style: none;
+            margin-left: -1.5em;
+            color: var(--grey);
+        }
+        button {
+            font-size: .75em;
+            padding: .1em .6em;
+        }
     }
     .clips-list {
         list-style: none;
         padding: 0;
         margin: 0;
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        /* at least two to a row, even on a phone */
+        grid-template-columns: repeat(auto-fill, minmax(min(150px, calc(50% - .5em)), 1fr));
         gap: .75em;
         li {
             margin: 0;
@@ -149,13 +167,19 @@ body.clips {
             color: var(--grey);
         }
     }
-    #clips-choice textarea {
-        box-sizing: border-box;
-        width: 100%;
-        font: inherit;
-        font-size: .85em;
-        padding: .5em;
-        border: 1px solid var(--grey);
+    .clips-link {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4em;
+        align-items: center;
+        input {
+            flex: 1 1 20em;
+            min-width: 0;
+            font: inherit;
+            font-size: .85em;
+            padding: .4em .5em;
+            border: 1px solid var(--grey);
+        }
     }
     .clips-copied {
         color: var(--darkergrey);
