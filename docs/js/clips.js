@@ -1,15 +1,21 @@
 /*
- * Choosing clips (pages/emma-kay-clips.html): for each piece, a player and the
- * list of its sections. Clicking a section loads it into the player; the
- * buttons choose it, and optionally set where in it the clip starts and ends.
- * The choice is kept in the page's address (?soa=12-romanesque-art&soa-from=70.2
- * &soa-to=150) and written out as text, to copy or email, at the end of the page.
+ * Choosing clips (pages/emma-kay-clips.html): for each piece, a player, the
+ * list of its sections, and the sections chosen so far. Clicking a section
+ * loads it into the player; the buttons add it to the choices, and optionally
+ * set where in it the clip starts and ends. Each section can be chosen once.
+ *
+ * The choices are kept in the page's address, one parameter per clip, as the
+ * section's file name with the start and end in seconds, either of which can
+ * be left out:
+ *
+ *   ?soa=12-egyptian-art_70.2_150&soa=03-the-stone-age&ffm=segment-2__95&ffm-shape=4x3
+ *
+ * The end of the page shows that address, to copy and send.
  */
 (function () {
-    const pieces = [...document.querySelectorAll('.clips-piece')].map(setup);
+    const params = new URLSearchParams(location.search);
     const box = document.querySelector('#clips-choice');
-    const text = box.querySelector('textarea');
-    const email = box.querySelector('.clips-email');
+    const link = box.querySelector('input');
     const copied = box.querySelector('.clips-copied');
 
     /* seconds as h:mm:ss or m:ss */
@@ -26,27 +32,33 @@
         return h ? `${h}h ${String(m).padStart(2, '0')}m` : m ? `${m}m ${String(s).padStart(2, '0')}s` : `${s}s`;
     }
 
+    const number = v => (v === undefined || v === '' || isNaN(v) ? null : Number(v));
+    const tenths = t => Math.round(t * 10) / 10;
+
     function setup(el) {
         const short = el.dataset.piece === 'storyofart' ? 'soa' : 'ffm';
         const noun = el.dataset.noun;
         const video = el.querySelector('video');
         const now = el.querySelector('.clips-now');
-        const chosenText = el.querySelector('.clips-chosen');
+        const message = el.querySelector('.clips-message');
+        const chosenList = el.querySelector('.clips-chosen');
         const items = [...el.querySelectorAll('.clips-list button')];
+        const byFile = new Map(items.map(b => [b.dataset.file, b]));
         const action = name => el.querySelector(`[data-action="${name}"]`);
-        const params = new URLSearchParams(location.search);
-        const number = v => (v === null || v === '' || isNaN(v) ? null : Number(v));
-        const state = {
-            chosen: items.find(b => b.dataset.file === params.get(short)) || null,
-            start: number(params.get(`${short}-from`)),
-            end: number(params.get(`${short}-to`)),
-            shape: params.get(`${short}-shape`) || (el.dataset.shapes ? el.dataset.shapes.split(',')[0] : null)
-        };
+
+        /* file name -> { start, end }, in seconds or null */
+        const clips = new Map();
+        for (const v of params.getAll(short)) {
+            const [file, from, to] = v.split('_');
+            if (byFile.has(file)) clips.set(file, { start: number(from), end: number(to) });
+        }
+        let shape = params.get(`${short}-shape`) || (el.dataset.shapes ? el.dataset.shapes.split(',')[0] : null);
         let loaded = null, playingClip = false;
 
         const name = b => (b.dataset.n ? `${noun} ${b.dataset.n}` : `the ${b.dataset.title.toLowerCase()}`) +
             (b.dataset.n && b.dataset.title !== `Segment ${b.dataset.n}` ? `, ${b.dataset.title}` : '');
-        const src = (b, ext) => el.dataset.base + b.dataset.file + (state.shape ? `-${state.shape}` : '') + ext;
+        const src = (b, ext) => el.dataset.base + b.dataset.file + (shape ? `-${shape}` : '') + ext;
+        const clip = () => clips.get(loaded.dataset.file);
 
         function seek(t) {
             if (video.readyState >= 1) video.currentTime = t;
@@ -56,145 +68,155 @@
         function load(b, at) {
             if (loaded !== b) {
                 loaded = b;
+                playingClip = false;
                 video.poster = src(b, '.png');
                 video.src = src(b, '.mp4');
                 video.setAttribute('aria-label', `${el.dataset.name}: ${b.dataset.title}`);
             }
             if (at) seek(at);
             items.forEach(i => i.toggleAttribute('aria-current', i === b));
-            const n = name(b);
-            now.textContent = `In the player: ${n} (${b.dataset.length}, starting ${b.dataset.from} into the whole piece)`;
+            now.textContent = `In the player: ${name(b)} (${b.dataset.length}, starting ${b.dataset.from} into the whole piece)`;
+            message.textContent = '';
             update();
         }
 
+        /* which part of a section is chosen, e.g. "from 1:10 to 2:30 (1m 20s)" */
+        function part(b) {
+            const c = clips.get(b.dataset.file);
+            if (c.start === null && c.end === null) return `the whole ${noun} (${b.dataset.length})`;
+            if (c.end === null) return `from ${time(c.start)} to the end`;
+            const from = c.start || 0;
+            return `from ${time(from)} to ${time(c.end)} (${length(c.end - from)})`;
+        }
+
+        /* the chosen sections, in the piece's order */
+        const chosen = () => items.filter(b => clips.has(b.dataset.file));
+
         function update() {
-            const c = state.chosen;
-            items.forEach(i => i.classList.toggle('chosen', i === c));
-            if (!c) chosenText.textContent = `No ${noun} chosen yet.`;
-            else chosenText.textContent = `Chosen: ${summary()}.`;
-            action('play').disabled = !c;
-            action('clear').disabled = !c;
+            const has = clips.has(loaded.dataset.file);
+            action('add').disabled = has;
+            action('add').textContent = has ? `Added` : `Add this ${noun}`;
+            action('play').disabled = !has;
+            action('remove').disabled = !has;
+            items.forEach(i => i.classList.toggle('chosen', clips.has(i.dataset.file)));
+            chosenList.replaceChildren(...chosen().map(b => {
+                const li = document.createElement('li');
+                li.innerHTML = '<span></span> <button type="button" data-clip="play">Play</button> <button type="button" data-clip="remove">Remove</button>';
+                li.dataset.file = b.dataset.file;
+                li.firstChild.textContent = `${name(b).replace(/^./, c => c.toUpperCase())}: ${part(b)}`;
+                if (b === loaded) li.classList.add('loaded');
+                return li;
+            }));
+            if (!chosenList.children.length) {
+                chosenList.innerHTML = `<li class="clips-none">None yet.</li>`;
+            }
             write();
         }
 
-        /* e.g. "section 12, Romanesque Art, from 1:10 to 2:30 of the section (1m 20s)" */
-        function summary() {
-            const c = state.chosen;
-            if (!c) return null;
-            let s = name(c) + (state.shape ? ` (${state.shape.replace('x', ':')})` : '');
-            if (state.start === null && state.end === null) s += `, the whole ${noun} (${c.dataset.length})`;
-            else if (state.end === null) s += `, from ${time(state.start)} to the end of the ${noun}`;
-            else {
-                const from = state.start || 0;
-                s += `, from ${time(from)} to ${time(state.end)} of the ${noun} (${length(state.end - from)})`;
-            }
-            return s;
+        function playClip(b) {
+            const c = clips.get(b.dataset.file);
+            load(b, c.start || 0.01);
+            playingClip = true;
+            video.play().catch(() => {});
         }
 
-        /* the loaded section becomes the chosen one, if it isn't already */
-        function chooseLoaded() {
-            if (state.chosen !== loaded) {
-                state.chosen = loaded;
-                state.start = state.end = null;
-            }
+        function add() {
+            if (!clips.has(loaded.dataset.file)) clips.set(loaded.dataset.file, { start: null, end: null });
         }
 
-        items.forEach(b => b.addEventListener('click', () => { load(b); video.play().catch(() => {}); }));
+        /* a section clicked in the list plays in the player, which is scrolled into view */
+        items.forEach(b => b.addEventListener('click', () => {
+            load(b);
+            video.play().catch(() => {});
+            el.querySelector('.clips-player').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
 
-        action('choose').addEventListener('click', () => {
-            state.chosen = loaded;
-            state.start = state.end = null;
-            update();
-        });
+        action('add').addEventListener('click', () => { add(); update(); });
         action('start').addEventListener('click', () => {
-            chooseLoaded();
-            state.start = Math.round(video.currentTime * 10) / 10;
-            if (state.end !== null && state.end <= state.start) state.end = null;
+            add();
+            const c = clip();
+            c.start = tenths(video.currentTime);
+            if (c.end !== null && c.end <= c.start) c.end = null;
             update();
         });
         action('end').addEventListener('click', () => {
-            const t = Math.round(video.currentTime * 10) / 10;
-            if (state.chosen === loaded && state.start !== null && t <= state.start) {
-                chosenText.textContent = `The end has to come after the start (${time(state.start)}).`;
+            const t = tenths(video.currentTime), c = clip();
+            if (c && c.start !== null && t <= c.start) {
+                message.textContent = `The end has to come after the start (${time(c.start)}).`;
                 return;
             }
-            chooseLoaded();
-            state.end = t;
+            add();
+            clip().end = t;
+            message.textContent = '';
             update();
         });
-        action('play').addEventListener('click', () => {
-            load(state.chosen, state.start || 0.01);
-            playingClip = true;
-            video.play().catch(() => {});
-        });
-        action('clear').addEventListener('click', () => {
-            state.chosen = null;
-            state.start = state.end = null;
-            update();
+        action('play').addEventListener('click', () => playClip(loaded));
+        action('remove').addEventListener('click', () => { clips.delete(loaded.dataset.file); update(); });
+
+        chosenList.addEventListener('click', e => {
+            const button = e.target.closest('button[data-clip]');
+            if (!button) return;
+            const b = byFile.get(button.closest('li').dataset.file);
+            if (button.dataset.clip === 'play') playClip(b);
+            else { clips.delete(b.dataset.file); update(); }
         });
 
-        /* "Play the clip" stops at the clip's end */
+        /* "Play the clip" stops at the clip's end; scrubbing back before its start goes back to ordinary playing */
         video.addEventListener('timeupdate', () => {
-            if (playingClip && state.end !== null && loaded === state.chosen && video.currentTime >= state.end) {
+            const c = clip();
+            if (playingClip && c && c.end !== null && video.currentTime >= c.end) {
                 video.pause();
                 playingClip = false;
             }
         });
         video.addEventListener('seeking', () => {
-            if (playingClip && state.start !== null && video.currentTime < state.start - 0.5) playingClip = false;
+            const c = clip();
+            if (playingClip && (!c || (c.start !== null && video.currentTime < c.start - 0.5))) playingClip = false;
         });
 
         /* the other shape of the same section, at the same point */
         el.querySelectorAll('input[type="radio"]').forEach(r => {
-            r.checked = r.value === state.shape;
+            r.checked = r.value === shape;
             r.addEventListener('change', () => {
-                const at = video.currentTime, playing = !video.paused;
-                state.shape = r.value;
-                const b = loaded;
+                const at = video.currentTime, playing = !video.paused, b = loaded;
+                shape = r.value;
                 loaded = null;
                 load(b, at);
                 items.forEach(i => { i.querySelector('img').src = src(i, '.png'); });
                 if (playing) video.play().catch(() => {});
             });
         });
-        if (state.shape) items.forEach(i => { i.querySelector('img').src = src(i, '.png'); });
+        if (shape) items.forEach(i => { i.querySelector('img').src = src(i, '.png'); });
 
         return {
-            short, el, state, summary, init() { load(state.chosen || items[0]); },
-            url() {
-                if (!state.chosen) return [];
-                const p = [[short, state.chosen.dataset.file]];
-                if (state.shape && el.dataset.shapes) p.push([`${short}-shape`, state.shape]);
-                if (state.start !== null) p.push([`${short}-from`, state.start]);
-                if (state.end !== null) p.push([`${short}-to`, state.end]);
+            init() { load(chosen()[0] || items[0]); },
+            params() {
+                const p = chosen().map(b => {
+                    const c = clips.get(b.dataset.file);
+                    const times = c.start === null && c.end === null ? '' : `_${c.start ?? ''}_${c.end ?? ''}`;
+                    return [short, b.dataset.file + times.replace(/_$/, '')];
+                });
+                if (shape && el.dataset.shapes) p.push([`${short}-shape`, shape]);
                 return p;
-            },
-            file() { return state.chosen ? src(state.chosen, '.mp4') : null; }
+            }
         };
     }
 
-    /* the choice as text, the page's address, and the email link */
+    /* the page's address, with the choices */
     function write() {
-        if (!pieces.length || !box) return;
-        const params = new URLSearchParams(pieces.flatMap(p => p.url()));
-        const query = params.toString();
+        const query = new URLSearchParams(pieces.flatMap(p => p.params())).toString();
         history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
-        const lines = pieces.map(p => {
-            const s = p.summary();
-            return s ? `${p.el.dataset.name}: ${s}\n${p.file()}` : `${p.el.dataset.name}: nothing chosen yet`;
-        });
-        lines.push(`This choice on the page:\n${location.href.replace(/#.*/, '')}`);
-        text.value = lines.join('\n\n');
-        email.href = 'mailto:?subject=' + encodeURIComponent('Clips for the e-2 site') + '&body=' + encodeURIComponent(text.value);
+        link.value = location.href.replace(/#.*/, '');
         copied.textContent = '';
     }
 
+    const pieces = [...document.querySelectorAll('.clips-piece')].map(setup);
     pieces.forEach(p => p.init());
 
     box.querySelector('[data-action="copy"]').addEventListener('click', () => {
-        text.select();
-        navigator.clipboard.writeText(text.value)
+        link.select();
+        navigator.clipboard.writeText(link.value)
             .then(() => { copied.textContent = 'Copied.'; })
-            .catch(() => { copied.textContent = 'Select the text and copy it.'; });
+            .catch(() => { copied.textContent = 'Press Ctrl+C (or ⌘C) to copy it.'; });
     });
 })();

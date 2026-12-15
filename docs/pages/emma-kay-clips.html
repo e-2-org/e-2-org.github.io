@@ -11,22 +11,23 @@ description: "Choose which part of The Story of Art and The Future from Memory t
 noindex: true
 ---
 {%- comment -%}
-  Not linked from the site: a page for Emma Kay to choose which section of
-  each of her two pieces is shown on its project page, and optionally where in
-  that section the clip starts and ends. js/clips.js does the choosing and
-  writes the choice out as text to copy or email. The sections are in
+  Not linked from the site: a page for Emma Kay to choose which sections of
+  each of her two pieces are shown on their project pages, and optionally
+  where in each section the clip starts and ends. js/clips.js does the
+  choosing and keeps the choice in the page's address, which she sends back. The sections are in
   _data/storyofart.yml and _data/futurefrommemory.yml; the videos are on
   media.bjorsq.net.
 {%- endcomment -%}
 {%- assign pieces = "storyofart,futurefrommemory" | split: "," -%}
-<p>Both pieces were rendered to video in sections. Choose one section of each piece to show as a clip on its page on the e-2 site.</p>
+<p>Both pieces were rendered to video in sections. Choose the sections of each piece to show as clips on its page on the e-2 site: as many as you like.</p>
 <ol>
   <li>Click a section below the player to watch it.</li>
-  <li>Press <strong>Choose this section</strong>.</li>
+  <li>Press <strong>Add this section</strong>.</li>
   <li>To show only part of it, play or drag to the point you want and press <strong>Start here</strong>, then do the same for <strong>End here</strong>. <strong>Play the clip</strong> plays just that part.</li>
-  <li>When you have chosen for both pieces, copy or email your choice from <a href="#clips-choice">the end of the page</a>.</li>
+  <li>Do the same for any other sections you want. Your choices are listed under each player.</li>
+  <li>When you have finished, copy the link at <a href="#clips-choice">the end of the page</a> and send it to Pete.</li>
 </ol>
-<p>Your choice is kept in this page&rsquo;s address, so you can bookmark it and come back to it.</p>
+<p>Your choices are kept in this page&rsquo;s address, so you can bookmark it and come back to it.</p>
 
 {%- for key in pieces %}
 {%- if key == "storyofart" %}
@@ -55,13 +56,15 @@ noindex: true
     <figcaption>
       <p class="clips-now"></p>
       <p class="clips-buttons">
-        <button type="button" data-action="choose">Choose this {{ noun }}</button>
+        <button type="button" data-action="add">Add this {{ noun }}</button>
         <button type="button" data-action="start">Start here</button>
         <button type="button" data-action="end">End here</button>
         <button type="button" data-action="play">Play the clip</button>
-        <button type="button" data-action="clear">Clear the choice</button>
+        <button type="button" data-action="remove">Remove this {{ noun }}</button>
       </p>
-      <p class="clips-chosen" aria-live="polite"></p>
+      <p class="clips-message" aria-live="polite"></p>
+      <h4>Your choices</h4>
+      <ol class="clips-chosen"></ol>
     </figcaption>
   </figure>
   <ol class="clips-list">
@@ -77,11 +80,11 @@ noindex: true
 {%- endfor %}
 
 <section id="clips-choice">
-  <h3>Your choice</h3>
-  <textarea readonly rows="8" aria-label="Your choice, as text"></textarea>
-  <p class="clips-buttons">
-    <button type="button" data-action="copy">Copy</button>
-    <a class="clips-email" href="mailto:">Email it</a>
+  <h3>Sending your choices</h3>
+  <p>This link opens the page with all your choices. Copy it and send it to Pete.</p>
+  <p class="clips-link">
+    <input type="text" readonly aria-label="Link to this page with your choices">
+    <button type="button" data-action="copy">Copy the link</button>
     <span class="clips-copied" aria-live="polite"></span>
   </p>
 </section>
